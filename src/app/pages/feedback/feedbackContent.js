@@ -4,6 +4,7 @@ import { useEffect, useState, useRef } from "react";
 import { useSearchParams } from "next/navigation";
 import { Star, ChevronLeft, ChevronRight, ArrowLeft } from "lucide-react";
 import { useRouter } from "next/navigation";
+import LottieLoader from "@/app/components/loading";
 
 export default function FeedbackPage() {
   const router = useRouter();
@@ -104,17 +105,11 @@ export default function FeedbackPage() {
   );
 
   if (loading && !data) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        Loading reviews...
-      </div>
-    );
+    return <LottieLoader />;
   }
 
   {
-    isUpdating && (
-      <p className="text-sm text-gray-500 mb-4">Updating reviews...</p>
-    );
+   {isUpdating && <LottieLoader fullScreen={false} size={48} />}
   }
 
   if (error && !data) {
